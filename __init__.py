@@ -12,6 +12,8 @@ from providers.base import LazyHeaders, ProviderProfile
 logger = logging.getLogger(__name__)
 
 _CAPABILITY_FIELDS = (("tools", "supports_tools"), ("vision", "supports_vision"), ("reasoning", "supports_reasoning"))
+# The whole catalog is under 1 MB; a far larger answer is not a model list, so it is not read into memory.
+_MAX_CATALOG_BYTES = 8 << 20
 
 
 def _serves_agent_turns(row: dict) -> bool:
@@ -43,7 +45,10 @@ class OpenKeyProfile(ProviderProfile):
             req.add_header("Authorization", f"Bearer {api_key}")
         try:
             with open_credentialed_url(req, timeout=timeout) as resp:
-                payload = json.loads(resp.read().decode())
+                raw = resp.read(_MAX_CATALOG_BYTES + 1)
+            if len(raw) > _MAX_CATALOG_BYTES:
+                raise ValueError(f"models response is over {_MAX_CATALOG_BYTES} bytes")
+            payload = json.loads(raw.decode())
             rows = payload.get("data")
             if not isinstance(rows, list):
                 raise ValueError("no data list in the models response")

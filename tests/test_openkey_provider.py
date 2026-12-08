@@ -105,3 +105,8 @@ def test_failed_catalog_falls_back(gateway):
     profile = _profile(gateway)
     assert profile.fetch_models(api_key="sk-ok-test", base_url=gateway) is None
     assert profile.live_context_length("openai/gpt-5-nano", api_key="sk-ok-test", base_url=gateway) is None
+
+
+def test_an_oversized_catalog_is_refused(gateway, monkeypatch):
+    monkeypatch.setattr(plugin, "_MAX_CATALOG_BYTES", 64)
+    assert _profile(gateway).fetch_models(api_key="sk-ok-test", base_url=gateway) is None
