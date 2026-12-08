@@ -7,7 +7,7 @@ provider keys (BYOK), are available through one OpenAI-compatible endpoint.
 ## Install
 
 ```bash
-hermes plugins install <repository URL>
+hermes plugins install openkeyhq/hermes-openkey-provider
 hermes model            # pick "OpenKey", paste your key, pick a model
 ```
 
