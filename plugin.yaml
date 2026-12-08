@@ -4,3 +4,9 @@ version: 0.1.0
 description: "OpenKey — OpenAI, Anthropic, Google, DeepSeek and more with one API key"
 author: OpenKey
 homepage: https://openkey.ai
+requires_hermes: ">=0.22.6"
+requires_env:
+  - name: OPENKEY_API_KEY
+    description: OpenKey API key (sk-ok-...)
+    url: https://openkey.ai/console/keys
+    secret: true
