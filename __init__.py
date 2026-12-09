@@ -78,7 +78,8 @@ openkey = OpenKeyProfile(
     display_name="OpenKey",
     description="OpenKey — OpenAI, Anthropic, Google, DeepSeek and more with one API key",
     signup_url="https://openkey.ai/console/keys",
-    env_vars=("OPENKEY_API_KEY", "OPENKEY_BASE_URL"),
+    # Not OPENKEY_BASE_URL: OpenKey's SDKs read that as the API root, and Hermes needs the /v1 form.
+    env_vars=("OPENKEY_API_KEY", "OPENKEY_HERMES_BASE_URL"),
     base_url="https://api.openkey.ai/v1",
     auth_type="api_key",
     aggregator=True,

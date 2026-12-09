@@ -76,6 +76,13 @@ def test_registered_under_openkey():
     assert profile.env_vars[0] == "OPENKEY_API_KEY"
 
 
+def test_base_url_override_is_not_the_sdk_variable():
+    # OpenKey's SDKs read OPENKEY_BASE_URL as the API root (no /v1); Hermes needs the /v1 form.
+    profile = plugin.openkey
+    assert profile.env_vars[-1] == "OPENKEY_HERMES_BASE_URL"
+    assert "OPENKEY_BASE_URL" not in profile.env_vars
+
+
 def test_picker_offers_only_text_models_that_take_tools(gateway):
     ids = _profile(gateway).fetch_models(api_key="sk-ok-test", base_url=gateway)
     assert ids == ["openai/gpt-5-nano", "anthropic/claude-3-haiku", "acme/bare-row"]

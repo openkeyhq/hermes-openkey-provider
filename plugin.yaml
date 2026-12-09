@@ -1,6 +1,6 @@
 name: openkey-provider
 kind: model-provider
-version: 0.1.0
+version: 0.1.1
 description: "OpenKey — OpenAI, Anthropic, Google, DeepSeek and more with one API key"
 author: OpenKey
 homepage: https://openkey.ai

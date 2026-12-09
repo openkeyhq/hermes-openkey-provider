@@ -29,7 +29,7 @@ It adds no tools, hooks or background work. Requests go to OpenKey through Herme
 | Variable | Default | Purpose |
 |---|---|---|
 | `OPENKEY_API_KEY` | none | Your OpenKey API key (`sk-ok-…`) |
-| `OPENKEY_BASE_URL` | `https://api.openkey.ai/v1` | Another OpenKey endpoint, such as a regional one |
+| `OPENKEY_HERMES_BASE_URL` | `https://api.openkey.ai/v1` | Another OpenKey endpoint, such as a regional one, in the `/v1` form. `hermes model` saves the base URL you type here. `OPENKEY_BASE_URL`, which OpenKey's SDKs read as the API root, is not used |
 
 One-off run without changing your default:
 
